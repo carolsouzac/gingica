@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carta Especial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0a0a0a, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  opacity: 0.1;
+}
+
+/* ENVELOPE */
+.envelope {
+  width: 260px;
+  height: 160px;
+  background: linear-gradient(145deg, #0f0f0f, #050505);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 0 40px rgba(255,255,255,0.04);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.envelope::before {
+  content: "✠ 𖤐 ✠";
+  color: #bdbdbd;
+  font-size: 18px;
+  letter-spacing: 8px;
+  opacity: 0.85;
+}
+
+/* CARTA */
+.letter {
+  position: absolute;
+  width: 380px;
+  min-height: 280px;
+  padding: 45px;
+
+  background:
+    url("https://www.transparenttextures.com/patterns/paper-fibers.png"),
+    radial-gradient(circle at 20% 20%, rgba(0,0,0,0.07), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(0,0,0,0.10), transparent 55%),
+    linear-gradient(145deg, #f2ead7, #e3d6bf);
+
+  background-blend-mode: multiply;
+
+  color: #1a1a1a;
+
+  box-shadow:
+    0 50px 120px rgba(0,0,0,0.85),
+    inset 0 0 45px rgba(0,0,0,0.18);
+
+  opacity: 0;
+  transform: translateY(25px);
+  transition: 0.8s ease;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: 26px;
+  line-height: 1.8;
+
+  position: absolute;
+}
+
+/* abrir */
+.open .letter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* texto */
+h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 26px;
+  font-weight: 400;
+  text-align: left;
+  margin-top: 25px;
+  margin-bottom: 45px;
+}
+
+p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 26px;
+  line-height: 1.8;
+  text-align: left;
+  margin: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="abrir()">
+
+  <div class="letter">
+
+    <h3>opaa</h3>
+
+    <p>
+       <br><br>
+      comi o c# de quem ta lendo</p>
+
+  </div>
+
+</div>
+
+<script>
+function abrir() {
+  document.querySelector(".envelope").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
